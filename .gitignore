@@ -1,0 +1,41 @@
+# Flutter/Dart/Pub
+.dart_tool/
+.packages
+build/
+*.dart_tool/
+
+# Android
+android/app/build/
+android/.gradle/
+android/local.properties
+android/gradle/wrapper/gradle-wrapper.jar
+*.jks
+*.keystore
+
+# iOS
+ios/Flutter/
+ios/Pods/
+ios/.symlinks/
+ios/Runner/Generated.xcconfig
+*.xcworkspace
+*.xcodeproj/
+DerivedData/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Misc
+*.apk
+*.aab
+*.ipa
