@@ -36,13 +36,13 @@ final _lightTheme = ThemeData(
   colorScheme: _lightColorScheme,
   appBarTheme: AppBarTheme(
     backgroundColor: _lightColorScheme.surfaceContainerHighest,
-    foregroundColor: _lightColorScheme.onSurfaceContainerHighest,
+    foregroundColor: _lightColorScheme.onSurfaceVariant,
     elevation: 0,
     centerTitle: true,
     surfaceTintColor: Colors.transparent,
   ),
   scaffoldBackgroundColor: _lightColorScheme.surface,
-  cardTheme: CardThemeData(
+  cardTheme: CardTheme(
     color: _lightColorScheme.surfaceContainer,
     elevation: 1,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -70,13 +70,13 @@ final _darkTheme = ThemeData(
   colorScheme: _darkColorScheme,
   appBarTheme: AppBarTheme(
     backgroundColor: _darkColorScheme.surfaceContainerHighest,
-    foregroundColor: _darkColorScheme.onSurfaceContainerHighest,
+    foregroundColor: _darkColorScheme.onSurfaceVariant,
     elevation: 0,
     centerTitle: true,
     surfaceTintColor: Colors.transparent,
   ),
   scaffoldBackgroundColor: _darkColorScheme.surface,
-  cardTheme: CardThemeData(
+  cardTheme: CardTheme(
     color: _darkColorScheme.surfaceContainer,
     elevation: 1,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
