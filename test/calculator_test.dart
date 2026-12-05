@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:math_expressions/math_expressions.dart';
+import 'package:calculator_app/main.dart' as app;
 
 void main() {
   group('Calculator Logic Tests', () {
     final parser = Parser();
-    final context = ContextModel();
+    final context = app.CalculatorContext();
 
     test('Basic addition', () {
       final expr = parser.parse('2+3');

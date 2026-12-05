@@ -1,6 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:math_expressions/math_expressions.dart';
 
+/// Custom context with proper constants and functions for calculator
+class CalculatorContext extends ContextModel {
+  CalculatorContext() {
+    // Mathematical constants
+    defineVariable('pi', 3.14159265358979323846);
+    defineVariable('e', 2.71828182845904523536);
+
+    // Trigonometric functions (radians - standard math)
+    defineFunction('sin', (args) => sin(args[0]));
+    defineFunction('cos', (args) => cos(args[0]));
+    defineFunction('tan', (args) => tan(args[0]));
+    defineFunction('asin', (args) => asin(args[0]));
+    defineFunction('acos', (args) => acos(args[0]));
+    defineFunction('atan', (args) => atan(args[0]));
+
+    // Logarithmic functions
+    defineFunction('log10', (args) => log(args[0]) / ln10);
+    defineFunction('ln', (args) => log(args[0]));
+    defineFunction('log', (args) => log(args[0]) / ln10); // log = log10
+
+    // Other functions
+    defineFunction('sqrt', (args) => sqrt(args[0]));
+    defineFunction('abs', (args) => args[0].abs());
+    defineFunction('floor', (args) => args[0].floorToDouble());
+    defineFunction('ceil', (args) => args[0].ceilToDouble());
+    defineFunction('round', (args) => args[0].roundToDouble());
+  }
+}
+
 void main() {
   runApp(const CalculatorApp());
 }
@@ -197,7 +226,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
     try {
       Parser parser = Parser();
       Expression expr = parser.parse(_expression);
-      ContextModel cm = ContextModel();
+      CalculatorContext cm = CalculatorContext();
       double eval = expr.evaluate(EvaluationType.REAL, cm);
       _result = _formatResult(eval);
     } catch (e) {
@@ -209,7 +238,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
     try {
       Parser parser = Parser();
       Expression expr = parser.parse(_expression);
-      ContextModel cm = ContextModel();
+      CalculatorContext cm = CalculatorContext();
       double eval = expr.evaluate(EvaluationType.REAL, cm);
       _result = _formatResult(eval);
       _expression = _result;
