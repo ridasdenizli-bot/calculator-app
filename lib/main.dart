@@ -1,34 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:math_expressions/math_expressions.dart';
-
-/// Custom context with proper constants and functions for calculator
-class CalculatorContext extends ContextModel {
-  CalculatorContext() {
-    // Mathematical constants
-    defineVariable('pi', 3.14159265358979323846);
-    defineVariable('e', 2.71828182845904523536);
-
-    // Trigonometric functions (radians - standard math)
-    defineFunction('sin', (args) => sin(args[0]));
-    defineFunction('cos', (args) => cos(args[0]));
-    defineFunction('tan', (args) => tan(args[0]));
-    defineFunction('asin', (args) => asin(args[0]));
-    defineFunction('acos', (args) => acos(args[0]));
-    defineFunction('atan', (args) => atan(args[0]));
-
-    // Logarithmic functions
-    defineFunction('log10', (args) => log(args[0]) / ln10);
-    defineFunction('ln', (args) => log(args[0]));
-    defineFunction('log', (args) => log(args[0]) / ln10); // log = log10
-
-    // Other functions
-    defineFunction('sqrt', (args) => sqrt(args[0]));
-    defineFunction('abs', (args) => args[0].abs());
-    defineFunction('floor', (args) => args[0].floorToDouble());
-    defineFunction('ceil', (args) => args[0].ceilToDouble());
-    defineFunction('round', (args) => args[0].roundToDouble());
-  }
-}
+import 'calculator_engine.dart';
 
 void main() {
   runApp(const CalculatorApp());
@@ -209,14 +180,14 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
       case 'sin': return 'sin(';
       case 'cos': return 'cos(';
       case 'tan': return 'tan(';
-      case 'log': return 'log10(';
+      case 'log': return 'log(';
       case 'ln': return 'ln(';
       case '√': return 'sqrt(';
       case 'x²': return '^2';
       case 'x³': return '^3';
       case 'xʸ': return '^';
-      case '10ˣ': return '10^';
-      case 'eˣ': return 'e^';
+      case '10ˣ': return '10^(';
+      case 'eˣ': return 'exp(';
       case 'n!': return '!';
       default: return value;
     }
@@ -224,11 +195,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
 
   void _updateLiveResult() {
     try {
-      Parser parser = Parser();
-      Expression expr = parser.parse(_expression);
-      CalculatorContext cm = CalculatorContext();
-      double eval = expr.evaluate(EvaluationType.REAL, cm);
-      _result = _formatResult(eval);
+      final eval = CalculatorEngine.evaluate(_expression);
+      _result = CalculatorEngine.formatResult(eval);
     } catch (e) {
       // Live result not ready yet
     }
@@ -236,11 +204,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
 
   void _calculateResult() {
     try {
-      Parser parser = Parser();
-      Expression expr = parser.parse(_expression);
-      CalculatorContext cm = CalculatorContext();
-      double eval = expr.evaluate(EvaluationType.REAL, cm);
-      _result = _formatResult(eval);
+      final eval = CalculatorEngine.evaluate(_expression);
+      _result = CalculatorEngine.formatResult(eval);
       _expression = _result;
       _isResultDisplayed = true;
     } catch (e) {
@@ -263,19 +228,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
   void _applyPercentage() {
     try {
       double val = double.parse(_result);
-      _result = _formatResult(val / 100);
+      _result = CalculatorEngine.formatResult(val / 100);
       _expression = _result;
     } catch (e) {
       _result = 'Error';
     }
-  }
-
-  String _formatResult(double value) {
-    if (value.isNaN || value.isInfinite) return 'Error';
-    if (value == value.toInt()) {
-      return value.toInt().toString();
-    }
-    return value.toStringAsPrecision(10).replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
   }
 
   String _formatDisplay(String expr) {
@@ -285,9 +242,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> with SingleTickerPr
         .replaceAll('^', ' ^ ')
         .replaceAll('pi', 'π')
         .replaceAll('sqrt(', '√(')
-        .replaceAll('log10(', 'log(')
-        .replaceAll('e^', 'eˣ')
-        .replaceAll('10^', '10ˣ');
+        .replaceAll('log(', 'log(')
+        .replaceAll('exp(', 'eˣ(')
+        .replaceAll('10^(', '10ˣ(');
   }
 
   @override
